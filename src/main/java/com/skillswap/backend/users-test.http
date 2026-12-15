@@ -1,0 +1,14 @@
+### Create a new user
+POST http://localhost:8080/api/users
+### Get all users
+GET http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Arun",
+  "email": "arun@gmail.com",
+  "password": "test123",
+  "teachSkills": "Java",
+  "learnSkills": "English",
+  "experienceLevel": "Beginner"
+}
