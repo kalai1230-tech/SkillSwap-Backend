@@ -17,14 +17,18 @@ public class User {
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+
     private String aboutMe;
-   @Column(columnDefinition = "TEXT")
-private String photo;
+
+    @Column(columnDefinition = "TEXT")
+    private String photo;
+
     private String teachSkills;
 
     private String learnSkills;
 
     private String experienceLevel;
+
     private boolean online = false;
 
     public boolean isOnline() {
@@ -34,6 +38,7 @@ private String photo;
     public void setOnline(boolean online) {
         this.online = online;
     }
+
     public Long getId() {
         return id;
     }
@@ -66,6 +71,22 @@ private String photo;
         this.password = password;
     }
 
+    public String getAboutMe() {
+        return aboutMe;
+    }
+
+    public void setAboutMe(String aboutMe) {
+        this.aboutMe = aboutMe;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
+
     public String getTeachSkills() {
         return teachSkills;
     }
@@ -89,20 +110,4 @@ private String photo;
     public void setExperienceLevel(String experienceLevel) {
         this.experienceLevel = experienceLevel;
     }
-
-    public String getAboutMe() {
-        return aboutMe;
-    }
-
-    public void setAboutMe(String aboutMe) {
-        this.aboutMe = aboutMe;
-    }
-    public String getPhoto() {
-        return photo;
-    }
-
-    public void setPhoto(String photo) {
-        this.photo = photo;
-    }
-
 }
