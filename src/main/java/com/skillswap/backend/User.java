@@ -18,8 +18,8 @@ public class User {
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
     private String aboutMe;
-    @Column(columnDefinition = "LONGTEXT")
-    private String photo;
+   @Column(columnDefinition = "TEXT")
+private String photo;
     private String teachSkills;
 
     private String learnSkills;
