@@ -2,6 +2,7 @@ package com.skillswap.backend;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -12,7 +13,6 @@ public class User {
     private Long id;
 
     private String name;
-
     private String email;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
@@ -20,16 +20,16 @@ public class User {
 
     private String aboutMe;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "LONGTEXT")
     private String photo;
 
     private String teachSkills;
-
     private String learnSkills;
-
     private String experienceLevel;
 
     private boolean online = false;
+
+    private LocalDateTime lastSeen;
 
     public boolean isOnline() {
         return online;
@@ -37,6 +37,14 @@ public class User {
 
     public void setOnline(boolean online) {
         this.online = online;
+    }
+
+    public LocalDateTime getLastSeen() {
+        return lastSeen;
+    }
+
+    public void setLastSeen(LocalDateTime lastSeen) {
+        this.lastSeen = lastSeen;
     }
 
     public Long getId() {
@@ -71,22 +79,6 @@ public class User {
         this.password = password;
     }
 
-    public String getAboutMe() {
-        return aboutMe;
-    }
-
-    public void setAboutMe(String aboutMe) {
-        this.aboutMe = aboutMe;
-    }
-
-    public String getPhoto() {
-        return photo;
-    }
-
-    public void setPhoto(String photo) {
-        this.photo = photo;
-    }
-
     public String getTeachSkills() {
         return teachSkills;
     }
@@ -109,5 +101,21 @@ public class User {
 
     public void setExperienceLevel(String experienceLevel) {
         this.experienceLevel = experienceLevel;
+    }
+
+    public String getAboutMe() {
+        return aboutMe;
+    }
+
+    public void setAboutMe(String aboutMe) {
+        this.aboutMe = aboutMe;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }
