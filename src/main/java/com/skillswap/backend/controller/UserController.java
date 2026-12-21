@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.SecureRandom;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,7 +30,7 @@ public class UserController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Register User with Duplicate Email Validation
+    // Register User
     @PostMapping
     public ResponseEntity<?> createUser(@RequestBody User user) {
 
@@ -52,6 +53,8 @@ public class UserController {
 
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setOnline(false);
+        user.setLastSeen(null);
 
         return ResponseEntity.ok(userRepository.save(user));
     }
@@ -76,10 +79,7 @@ public class UserController {
             );
         }
 
-        User user = userRepository.findAll().stream()
-                .filter(u -> u.getEmail() != null &&
-                        u.getEmail().equalsIgnoreCase(email.trim()))
-                .findFirst()
+        User user = userRepository.findByEmail(email.trim())
                 .orElse(null);
 
         if (user == null || !passwordMatches(password, user.getPassword())) {
@@ -164,17 +164,43 @@ public class UserController {
         );
     }
 
-    // Update Online Status
+    // Update Chat Presence
     @PutMapping("/{id}/online")
-    public User updateOnlineStatus(@PathVariable Long id,
-                                   @RequestParam boolean online) {
+    public ResponseEntity<?> updateOnlineStatus(
+            @PathVariable Long id,
+            @RequestParam boolean online) {
 
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         user.setOnline(online);
 
-        return userRepository.save(user);
+        if (!online) {
+            user.setLastSeen(LocalDateTime.now());
+        }
+
+        userRepository.save(user);
+
+        return ResponseEntity.ok(Map.of(
+                "online", user.isOnline(),
+                "lastSeen", user.getLastSeen() == null
+                        ? "" : user.getLastSeen().toString()
+        ));
+    }
+
+    // Get Chat Presence
+    @GetMapping("/{id}/presence")
+    public ResponseEntity<?> getPresence(@PathVariable Long id) {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Map<String, Object> response = new HashMap<>();
+
+        response.put("online", user.isOnline());
+        response.put("lastSeen", user.getLastSeen());
+
+        return ResponseEntity.ok(response);
     }
 
     // Generate OTP
@@ -187,10 +213,7 @@ public class UserController {
             return "Please enter your email!";
         }
 
-        User user = userRepository.findAll().stream()
-                .filter(u -> u.getEmail() != null &&
-                        u.getEmail().equalsIgnoreCase(email.trim()))
-                .findFirst()
+        User user = userRepository.findByEmail(email.trim())
                 .orElse(null);
 
         if (user == null) {
@@ -239,10 +262,7 @@ public class UserController {
             );
         }
 
-        User user = userRepository.findAll().stream()
-                .filter(u -> u.getEmail() != null &&
-                        u.getEmail().equalsIgnoreCase(emailKey))
-                .findFirst()
+        User user = userRepository.findByEmail(emailKey)
                 .orElse(null);
 
         if (user == null) {
