@@ -21,4 +21,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // Total online users
     @Query("SELECT COUNT(u) FROM User u WHERE u.online = true")
     long countOnlineUsers();
+
+    // Count online users
+    long countByOnlineTrue();
+
 }
